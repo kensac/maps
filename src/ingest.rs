@@ -120,7 +120,7 @@ pub fn pack([x, y]: Point) -> u64 {
 }
 
 pub fn unpack(v: u64) -> Option<Point> {
-    (v != MISSING).then(|| [(v >> 32) as f64 / FIXED, (v & 0xffff_ffff) as f64 / FIXED])
+    (v != MISSING).then_some([(v >> 32) as f64 / FIXED, (v & 0xffff_ffff) as f64 / FIXED])
 }
 
 #[derive(Clone, Copy, Default)]
